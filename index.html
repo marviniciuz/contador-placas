@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111418">
+<title>Contador de Placas</title>
+<meta name="claude:search" content="Calculadora de peso para máquinas de academia com placas sem número. Você digita quantas placas está usando abaixo da placa do topo e vê o peso total em kg, contando de 5 em 5 (ajustável). Tela escura e simples, com um campo grande e o total em verde. Também chamado de contador de carga ou calculadora de pilha de pesos.">
+<style>body{padding-top:max(24px,env(safe-area-inset-top))}</style>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:20px;padding:24px;background:#111418;color:#eef1f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .aviso{background:#1b2027;border-radius:12px;padding:10px 14px;color:#8b95a3;font-size:14px;text-align:center}
+  .aviso input{width:48px;background:#232a33;color:#eef1f5;border:1px solid #2c343e;border-radius:8px;
+    padding:4px;font:inherit;text-align:center}
+  label{color:#8b95a3;font-size:14px}
+  #placas{width:160px;font-size:48px;font-weight:700;text-align:center;padding:12px;background:#1b2027;
+    color:#eef1f5;border:2px solid #2c343e;border-radius:16px}
+  #placas:focus{outline:none;border-color:#4ade80}
+  .total{font-size:72px;font-weight:800;color:#4ade80;line-height:1}
+  .total small{font-size:24px;color:#8b95a3}
+</style>
+</head>
+<body>
+  <div class="aviso">Contagem de <input id="passo" type="number" inputmode="decimal" value="5"> em
+    <span id="passoTxt">5</span><br>a placa do topo já está somada, conte só as de baixo</div>
+
+  <label for="placas">Quantidade de placas</label>
+  <input id="placas" type="number" inputmode="numeric" min="0" value="0">
+
+  <div class="total"><span id="total">5</span> <small>kg</small></div>
+
+<script>
+  const placas = document.getElementById('placas');
+  const passo = document.getElementById('passo');
+  try { passo.value = localStorage.getItem('passo') || 5; } catch(e) { passo.value = 5; }
+
+  function calcular(){
+    const n = Math.max(0, parseInt(placas.value) || 0);
+    const p = parseFloat(String(passo.value).replace(',', '.')) || 0;
+    document.getElementById('passoTxt').textContent = p;
+    document.getElementById('total').textContent = ((n + 1) * p).toLocaleString('pt-BR');
+    try { localStorage.setItem('passo', passo.value); } catch(e) {}
+  }
+  placas.addEventListener('input', calcular);
+  passo.addEventListener('input', calcular);
+  placas.addEventListener('focus', () => placas.select());
+  calcular();
+</script>
+</body>
+</html>
